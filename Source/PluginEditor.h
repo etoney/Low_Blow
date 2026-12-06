@@ -2,6 +2,7 @@
 #include <juce_audio_processors/juce_audio_processors.h>
 #include <juce_gui_basics/juce_gui_basics.h>
 #include "PluginProcessor.h"
+#include "CDUpdate.h"
 #include "Rebel.h"
 
 class LowBlowLookAndFeel : public juce::LookAndFeel_V4
@@ -158,6 +159,8 @@ private:
 
     std::vector<Plate> plates;
     juce::Rectangle<int> logoArea, badgeArea, crestArea, presetArea, stripeArea, linkArea;
+    // "UPDATE" lamp on the Castle Danger plate, shown when the site lists a newer version
+    cdupdate::Badge updateBadge { "lowblow", JucePlugin_VersionString, "https://castledangermusic.com/project/the-master-mix-system/#download" };
     int linkTick = 0;
     juce::Image backdrop, logoImage;
     float kickMeter = 0, duckMeter = 0, duckHold = 0, flicker = 0;
