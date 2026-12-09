@@ -10,12 +10,10 @@ end down for a moment, so the kick punches through and the bass fills the gaps.
 SETTING IT UP
 -------------
 1. Put Low Blow on your bass track (after the amp sim / EQ, before any bus).
-2. Send the kick to Low Blow's sidechain input:
-     Fender Studio Pro: open Low Blow's window, click the sidechain button in
-       the plugin header and pick your kick track (or add a send on the kick
-       channel and choose "Low Blow" as the destination).
-     Logic: the Side Chain menu at the top of the plugin window.
-     Ableton, Reaper, Cubase: route the kick to the plugin's sidechain input.
+2. Send the kick to Low Blow's sidechain input. Every DAW does this a
+   little differently: look for a sidechain button or menu in the plugin
+   window and pick your kick track, or add a send on the kick channel and
+   choose Low Blow's sidechain as the destination.
    On a drum bus or a stereo kick, either works.
 3. KICK ON THE SIDECHAIN lights up green with the number of hits a minute.
    Until then Low Blow leaves the bass alone.
