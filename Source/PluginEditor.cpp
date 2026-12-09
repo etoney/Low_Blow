@@ -656,7 +656,7 @@ LowBlowEditor::LowBlowEditor (LowBlowProcessor& p)
             if (id - kUserIdBase < userFiles.size()) proc.loadUserPreset (userFiles[id - kUserIdBase]);
         }
         else if (id - 1 != proc.getCurrentProgram() || proc.getCurrentPresetName() != proc.getProgramName (id - 1))
-            proc.setCurrentProgram (id - 1);
+            proc.loadProgram (id - 1);
     };
     for (auto* b : { &prevButton, &nextButton, &saveButton, &deleteButton }) addAndMakeVisible (*b);
     prevButton.onClick = [this] { stepPreset (-1); };
@@ -1098,7 +1098,7 @@ void LowBlowEditor::confirmDelete()
                 {
                     if (b != 0 || safe == nullptr) return;
                     file.deleteFile();
-                    safe->proc.setCurrentProgram (0);
+                    safe->proc.loadProgram (0);
                     safe->refreshPresetBox();
                 });
 }
