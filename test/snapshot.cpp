@@ -199,7 +199,7 @@ int main (int argc, char** argv)
     {
         LowBlowProcessor p;
         bool allLoad = true;
-        for (int i = 0; i < p.getNumPrograms(); ++i) { p.setCurrentProgram (i); allLoad &= p.getCurrentPresetName() == p.getProgramName (i); }
+        for (int i = 0; i < p.getNumPrograms(); ++i) { p.loadProgram (i); allLoad &= p.getCurrentPresetName() == p.getProgramName (i); }
         check (allLoad && p.getNumPrograms() >= 8, juce::String (p.getNumPrograms()) + " factory presets load");
         for (auto& pr : lowblow::factoryPresets())
             for (auto& [id, v] : pr.values)
@@ -208,7 +208,7 @@ int main (int argc, char** argv)
         for (auto* id : { "depth", "attack", "hold", "release", "sensitivity", "mode", "crossover", "lookahead", "output", "listen" }) idsOk &= p.apvts.getParameter (id) != nullptr;
         check (idsOk, "every linked control exists");
 
-        p.setCurrentProgram (1);
+        p.loadProgram (1);
         setP (p, "depth", 7.7f);
         juce::MemoryBlock mb; p.getStateInformation (mb);
         LowBlowProcessor q; q.setStateInformation (mb.getData(), (int) mb.getSize());
@@ -217,7 +217,7 @@ int main (int argc, char** argv)
         const auto name = juce::String ("zz test ") + juce::String (juce::Random::getSystemRandom().nextInt (100000));
         setP (p, "crossover", 99.0f); setP (p, "listen", 1.0f);
         const bool saved = p.saveUserPreset (name);
-        p.setCurrentProgram (0);
+        p.loadProgram (0);
         const bool loaded = p.loadUserPreset (LowBlowProcessor::fileForPresetName (name));
         check (saved && loaded && std::abs (p.apvts.getRawParameterValue ("crossover")->load() - 99.0f) < 0.6f && p.apvts.getRawParameterValue ("listen")->load() < 0.5f,
                "user preset round trip (and never saves LISTEN)");
@@ -228,7 +228,7 @@ int main (int argc, char** argv)
     {
         LowBlowProcessor p;
         p.setRateAndBufferSizeDetails (SR, 512);   // (setPlayConfigDetails would switch the sidechain off)
-        p.setCurrentProgram (2);   // Rock: Punchy
+        p.loadProgram (2);   // Rock: Punchy
         std::unique_ptr<juce::AudioProcessorEditor> ed (p.createEditor());
         auto* le = dynamic_cast<LowBlowEditor*> (ed.get());
         // play kicks + bass, pumping the editor as if 30 fps
