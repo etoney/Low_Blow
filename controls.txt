@@ -6,6 +6,10 @@ Kick and bass fight over the same low end. Low Blow goes on the BASS track and
 listens to the KICK on its sidechain input: every kick hit pulls the bass's low
 end down for a moment, so the kick punches through and the bass fills the gaps.
 
+Starts as pass-through: a fresh Low Blow changes nothing (DEPTH starts at 0 dB) until you
+turn it up or The Master sets it. That way The Master hears your mix as it
+really is when it listens.
+
 
 SETTING IT UP
 -------------

@@ -48,7 +48,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout LowBlowProcessor::createLayo
         .withStringFromValueFunction ([] (float v, int) { return String (roundToInt (v)) + " Hz"; });
 
     auto skewed = [] (float lo, float hi, float step, float centre) { NormalisableRange<float> r (lo, hi, step); r.setSkewForCentre (centre); return r; };
-    p.push_back (std::make_unique<AudioParameterFloat> (ParameterID { "depth", 1 }, "Depth", NormalisableRange<float> (0.0f, 24.0f, 0.1f), 6.0f, depthAttr));
+    p.push_back (std::make_unique<AudioParameterFloat> (ParameterID { "depth", 1 }, "Depth", NormalisableRange<float> (0.0f, 24.0f, 0.1f), 0.0f, depthAttr));   // pass-through until set
     p.push_back (std::make_unique<AudioParameterFloat> (ParameterID { "attack", 1 }, "Attack", skewed (0.1f, 20.0f, 0.1f, 2.0f), 1.0f, msAttr));
     p.push_back (std::make_unique<AudioParameterFloat> (ParameterID { "hold", 1 }, "Hold", skewed (0.0f, 150.0f, 1.0f, 30.0f), 20.0f, msAttr));
     p.push_back (std::make_unique<AudioParameterFloat> (ParameterID { "release", 1 }, "Release", skewed (10.0f, 500.0f, 1.0f, 100.0f), 90.0f, msAttr));
@@ -152,6 +152,12 @@ void LowBlowProcessor::loadProgram (int index)
     currentProgram = index;
     currentPresetName = lowblow::factoryPresets()[(size_t) index].name;
     resetToDefaults();
+    // A fresh insert starts as pass-through (so The Master hears the mix as it is), but the factory
+    // presets were made for the working settings: they start from those.
+    static const std::vector<std::pair<juce::String, float>> presetBase { { "depth", 6.0f } };
+    for (auto& [id, v] : presetBase)
+        if (auto* rp = apvts.getParameter (id))
+            rp->setValueNotifyingHost (rp->convertTo0to1 (v));
     for (auto& [id, v] : lowblow::factoryPresets()[(size_t) index].values)
         if (auto* rp = apvts.getParameter (id))
             rp->setValueNotifyingHost (rp->convertTo0to1 (v));
