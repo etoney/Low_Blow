@@ -103,6 +103,8 @@ int main (int argc, char** argv)
         check (p.getBusCount (true) == 2 && p.sidechainBusEnabled(), "has a sidechain input, on by default");
         p.setRateAndBufferSizeDetails (SR, 512);   // (setPlayConfigDetails would switch the sidechain off)
         setP (p, "lookahead", 0.0f);
+        check (p.apvts.getRawParameterValue ("depth")->load() == 0.0f, "a fresh Low Blow is pass-through (DEPTH 0 dB)");
+        setP (p, "depth", 6.0f);   // the checks below are about the ducking itself
 
         // no kick: the bass passes untouched
         auto r = render (p, 1.0, 0.3f, 0.1f, 0.0, 0.0f);
